@@ -70,7 +70,11 @@ const nextConfig: NextConfig = {
       : []),
   ],
   ...(distDir ? { distDir } : {}),
-  outputFileTracingRoot: projectRoot,
+  /**
+   * Monorepo / multi-lockfile fix for local Windows only. On Vercel, omit so tracing stays inside
+   * the deployment root — wrong root has caused missing serverless output / 404 for some setups.
+   */
+  ...(process.env.VERCEL === "1" ? {} : { outputFileTracingRoot: projectRoot }),
   /** Polling helps file watchers on Windows (slow/locked drives, Defender). */
   watchOptions: {
     pollIntervalMs: 1000,
