@@ -10,6 +10,9 @@ const projectRoot = path.resolve(process.cwd());
  * Vercel must not use a custom distDir (broken `tsconfig` includes).
  */
 function distDirWindowsTempDevOnly(): string | undefined {
+  if (process.env.NODE_ENV === "production") {
+    return undefined;
+  }
   if (process.env.VERCEL === "1") {
     return undefined;
   }
@@ -88,13 +91,13 @@ const nextConfig: NextConfig = {
     isolatedDevBuild: false,
   },
   /** `npm run dev` uses webpack — silence optional wallet SDK deps that slow resolution */
-  webpack: (config, { isServer }) => {
-    if (isServer && process.env.VERCEL !== "1") {
-      /**
-       * Local `node_modules` often lacks Neon packages if `package-lock.json` is stale or
-       * `npm install` was skipped — but `lib/db.ts` only uses them when `VERCEL=1` + Neon URL.
-       * Alias to stubs so dev/build works; Vercel production keeps real packages (VERCEL=1).
-       */
+  webpack: (config, { isServer, dev }) => {
+    /**
+     * Stubs only for `next dev` (local, VERCEL unset). Do not alias during `next build`:
+     * viem → isows imports `{ WebSocket }` from `ws`; our stub is default-only and breaks the bundle.
+     * Production / `next start` use real `ws` + Neon packages from node_modules.
+     */
+    if (isServer && process.env.VERCEL !== "1" && dev) {
       const stub = (file: string) => path.join(projectRoot, "lib", "stubs", file);
       config.resolve.alias = {
         ...config.resolve.alias,
