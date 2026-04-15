@@ -929,7 +929,7 @@ export function AdminPanelClient() {
               {sidebarCollapsed ? "›" : "‹"}
             </button>
               <div className="flex min-w-0 items-center gap-3">
-                <img src="/ews-logo.svg" alt="Earn While Sleeping" className="block h-8 w-auto max-w-[220px] object-contain object-left" />
+                <img src="/earn-while-sleeping-logo.png" alt="Earn While Sleeping" className="block h-9 w-auto max-w-[min(100%,260px)] object-contain object-left" />
               </div>
           </div>
           <div className="relative flex min-w-0 items-center gap-2" ref={adminMenuRef}>

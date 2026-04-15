@@ -78,7 +78,14 @@ export default function RoleLoginPage() {
       return (
         <div className="min-h-screen flex items-center justify-center bg-transparent p-6 text-foreground">
           <div className="ui-card w-full max-w-md rounded-3xl p-8 text-center">
-            <div className="text-lg font-semibold text-foreground">No admin panel access</div>
+            <div className="flex justify-center">
+              <img
+                src="/earn-while-sleeping-logo.png"
+                alt="Earn While Sleeping"
+                className="h-12 w-auto max-w-[min(100%,240px)] object-contain"
+              />
+            </div>
+            <div className="mt-4 text-lg font-semibold text-foreground">No admin panel access</div>
             <p className="mt-2 text-sm text-subtext">
               This account has no sections assigned. Ask a super admin to set a role for you.
             </p>
@@ -144,7 +151,14 @@ export default function RoleLoginPage() {
       <div className="flex flex-1 items-center justify-center px-4 py-10">
         <div className="w-full max-w-sm">
           <div className="ui-card rounded-3xl p-8">
-            <h1 className="text-center text-xl font-semibold">Login</h1>
+            <div className="flex justify-center">
+              <img
+                src="/earn-while-sleeping-logo.png"
+                alt="Earn While Sleeping"
+                className="h-14 w-auto max-w-[min(100%,260px)] object-contain"
+              />
+            </div>
+            <h1 className="mt-4 text-center text-xl font-semibold">Login</h1>
             {showMemberMenu ? (
               <p className="mt-3 text-center text-xs text-subtext">
                 You are signed in as a member. Enter staff admin email and password below — your session will switch to

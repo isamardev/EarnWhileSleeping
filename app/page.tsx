@@ -1,7 +1,7 @@
 "use client";
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { FaUser, FaEye, FaEyeSlash } from "react-icons/fa";
+import { FaEye, FaEyeSlash, FaHandshake, FaLayerGroup, FaShieldAlt, FaUsers, FaWallet } from "react-icons/fa";
 import { signIn, signOut, useSession } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "react-toastify";
@@ -10,7 +10,7 @@ import { getAuthRedirectUrl } from "@/lib/auth-redirect-url";
 
 const BLOCKED_MESSAGE = "You are blocked by admin. Contact customer support for help.";
 /** Hero headline / brand line */
-const BRAND_SLOGAN = "Connecting and Growing Together";
+const BRAND_SLOGAN = "Earn while the network works for you";
 const COUNTRIES = [
   { name: "Afghanistan", code: "+93" },
   { name: "Albania", code: "+355" },
@@ -212,7 +212,6 @@ function HomeContent() {
   const searchParams = useSearchParams();
   const hasRefParam = Boolean((searchParams.get("ref") ?? "").trim());
   const { data: session } = useSession();
-  const [level, setLevel] = useState<number>(3);
   const [authOpen, setAuthOpen] = useState(true);
   const [authMode, setAuthMode] = useState<"login" | "signup" | "forgot">("login");
   const [authMessage, setAuthMessage] = useState<string>("");
@@ -237,35 +236,18 @@ function HomeContent() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [otpCode, setOtpCode] = useState("");
-  const [showGrid, setShowGrid] = useState(false);
   const blockedNoticeHandledRef = useRef(false);
-  const maxLevel = 33;
-  const newAtLevel = (n: number) => Math.pow(2, n);
-  const totalAtLevel = (n: number) => Math.pow(2, n + 1) - 1;
-  const visibleNodes = useMemo(() => Math.min(totalAtLevel(level), 256), [level]);
-  const gridCols = useMemo(() => Math.max(2, Math.floor(Math.sqrt(visibleNodes))), [visibleNodes]);
-  const maxTotal = totalAtLevel(maxLevel);
-  const pctOfMax = useMemo(() => Math.round((totalAtLevel(level) / maxTotal) * 100), [level, maxTotal]);
-  const [vw, setVw] = useState(1024);
-  useEffect(() => {
-    const set = () => setVw(window.innerWidth || 1024);
-    set();
-    window.addEventListener("resize", set);
-    return () => window.removeEventListener("resize", set);
-  }, []);
   useEffect(() => {
     if (!toastMessage) return;
     const t = setTimeout(() => setToastMessage(""), 2200);
     return () => clearTimeout(t);
   }, [toastMessage]);
-  const maxColsByBreakpoint = vw >= 1536 ? 10 : vw >= 1280 ? 8 : vw >= 1024 ? 6 : vw >= 768 ? 4 : vw >= 640 ? 3 : 2;
-  const gridColsResponsive = Math.min(maxColsByBreakpoint, Math.max(2, Math.floor(Math.sqrt(visibleNodes))));
   const testimonialsData = [
     {
       initials: "AK",
       name: "Ali Khan",
       city: "Karachi",
-      text: "The level explorer made it easy to show new partners how the binary legs fill and why we focus on two strong directs.",
+      text: "The dashboard made it easy to show new partners how the binary legs fill and why we focus on two strong directs.",
     },
     {
       initials: "MS",
@@ -418,36 +400,67 @@ function HomeContent() {
 
   return (
     <div className="min-h-screen max-w-[100vw] overflow-x-hidden bg-transparent font-sans text-foreground selection:bg-primary/25 selection:text-foreground">
-      <section className="relative isolate overflow-hidden">
-        <div className="relative mx-auto max-w-7xl overflow-x-hidden px-4 pt-12 pb-12 sm:px-6 sm:pt-14 sm:pb-16">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center justify-between w-full sm:w-auto gap-3">
-              <div className="flex items-center gap-3">
-                <img src="/ews-logo.svg" alt="Earn While Sleeping" className="block h-9 w-auto max-w-[240px] object-contain object-left" />
-                <div className="hidden items-center gap-4 lg:flex ml-4">
-                  <Link href="/about" className="text-xs font-medium text-subtext transition hover:text-primary">About Us</Link>
-                  <Link href="/terms" className="text-xs font-medium text-subtext transition hover:text-primary">Terms</Link>
-                </div>
+      <header className="sticky top-0 z-40 border-b border-ring/50 bg-background/75 backdrop-blur-xl backdrop-saturate-150">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:px-6">
+          <div className="flex items-center justify-between gap-3">
+            <Link href="/" className="group flex min-w-0 items-center gap-3">
+              <img
+                src="/earn-while-sleeping-logo.png"
+                alt="Earn While Sleeping"
+                className="h-9 w-auto shrink-0 object-contain sm:h-10"
+              />
+              <span className="hidden truncate text-sm font-semibold tracking-tight text-foreground sm:inline">Earn While Sleeping</span>
+            </Link>
+            <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+              <Link
+                href="/about"
+                className="rounded-full px-3 py-1.5 text-sm font-medium text-subtext transition hover:bg-muted hover:text-foreground"
+              >
+                About
+              </Link>
+              <Link
+                href="/terms"
+                className="rounded-full px-3 py-1.5 text-sm font-medium text-subtext transition hover:bg-muted hover:text-foreground"
+              >
+                Terms
+              </Link>
+              <a
+                href="#how-it-works"
+                className="rounded-full px-3 py-1.5 text-sm font-medium text-subtext transition hover:bg-muted hover:text-foreground"
+              >
+                How it works
+              </a>
+              <a
+                href="#faqs"
+                className="rounded-full px-3 py-1.5 text-sm font-medium text-subtext transition hover:bg-muted hover:text-foreground"
+              >
+                FAQs
+              </a>
+              <a
+                href="#testimonials"
+                className="rounded-full px-3 py-1.5 text-sm font-medium text-subtext transition hover:bg-muted hover:text-foreground"
+              >
+                Stories
+              </a>
+            </nav>
+            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+              <div className="hidden items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 sm:inline-flex">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.5)]" aria-hidden />
+                <span className="text-[11px] font-medium uppercase tracking-wide text-emerald-200/90">Live</span>
               </div>
-              <div className="ui-pill inline-flex items-center gap-2 px-4 py-2 sm:flex">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.55)]" aria-hidden />
-                <span className="text-[10px] sm:text-xs tracking-wide text-white">Live</span>
-              </div>
-            </div>
-            <div className="flex items-center justify-center sm:justify-end gap-3 w-full sm:w-auto">
               {session?.user ? (
                 <>
                   <button
                     type="button"
                     onClick={() => router.push(session.user.status === "admin" ? "/admin" : "/dashboard")}
-                    className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2 text-sm font-medium text-on-primary shadow-[0_1px_3px_rgba(252,72,28,0.08)] ring-1 ring-primary/30 transition hover:bg-primary-hover"
+                    className="inline-flex items-center justify-center rounded-full bg-primary px-4 py-2 text-sm font-semibold text-on-primary shadow-[0_1px_3px_rgba(252,72,28,0.12)] ring-1 ring-primary/35 transition hover:bg-primary-hover"
                   >
-                    Open Dashboard
+                    Dashboard
                   </button>
                   <button
                     type="button"
                     onClick={() => signOut({ callbackUrl: getAuthRedirectUrl("/") })}
-                    className="inline-flex items-center justify-center rounded-full ui-card px-5 py-2 text-sm font-medium text-foreground transition hover:bg-muted"
+                    className="inline-flex items-center justify-center rounded-full border border-ring bg-card/80 px-4 py-2 text-sm font-medium text-foreground transition hover:bg-muted"
                   >
                     Logout
                   </button>
@@ -457,211 +470,216 @@ function HomeContent() {
                   <button
                     type="button"
                     onClick={openLogin}
-                    className="inline-flex items-center justify-center rounded-full ui-card px-5 py-2 text-sm font-medium text-foreground transition hover:bg-muted"
+                    className="inline-flex items-center justify-center rounded-full border border-ring bg-card/80 px-4 py-2 text-sm font-medium text-foreground transition hover:bg-muted"
                   >
                     Login
                   </button>
                   <button
                     type="button"
                     onClick={openSignup}
-                    className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2 text-sm font-medium text-on-primary shadow-[0_1px_3px_rgba(252,72,28,0.08)] ring-1 ring-primary/30 transition hover:bg-primary-hover"
+                    className="inline-flex items-center justify-center rounded-full bg-primary px-4 py-2 text-sm font-semibold text-on-primary shadow-[0_1px_3px_rgba(252,72,28,0.12)] ring-1 ring-primary/35 transition hover:bg-primary-hover"
                   >
-                    Sign Up
+                    Sign up
                   </button>
                 </>
               )}
             </div>
           </div>
-          <div className="mt-10 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+          <nav
+            className="-mx-1 flex gap-1 overflow-x-auto pb-1 md:hidden"
+            aria-label="Page sections"
+          >
+            <Link href="/about" className="shrink-0 rounded-lg px-2 py-1 text-xs font-medium text-subtext ring-1 ring-transparent hover:bg-muted hover:text-foreground">
+              About
+            </Link>
+            <Link href="/terms" className="shrink-0 rounded-lg px-2 py-1 text-xs font-medium text-subtext ring-1 ring-transparent hover:bg-muted hover:text-foreground">
+              Terms
+            </Link>
+            <a href="#how-it-works" className="shrink-0 rounded-lg px-2 py-1 text-xs font-medium text-subtext hover:bg-muted hover:text-foreground">
+              How it works
+            </a>
+            <a href="#faqs" className="shrink-0 rounded-lg px-2 py-1 text-xs font-medium text-subtext hover:bg-muted hover:text-foreground">
+              FAQs
+            </a>
+            <a href="#testimonials" className="shrink-0 rounded-lg px-2 py-1 text-xs font-medium text-subtext hover:bg-muted hover:text-foreground">
+              Stories
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <section className="relative isolate overflow-hidden px-4 pb-16 pt-10 sm:px-6 sm:pb-20 sm:pt-14">
+        <div
+          className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-primary/20 blur-[100px]"
+          aria-hidden
+        />
+        <div
+          className="pointer-events-none absolute -right-24 top-40 h-64 w-64 rounded-full bg-orange-light/15 blur-[90px]"
+          aria-hidden
+        />
+        <div className="relative mx-auto max-w-7xl">
+          <p className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 text-xs font-medium text-orange-light">
+            Binary MLM · member-first platform
+          </p>
+          <div className="mt-8 grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
             <div>
-              <h1 className="font-display max-w-4xl text-balance text-4xl font-semibold leading-tight tracking-tight text-heading-primary sm:text-5xl">
+              <h1 className="font-display max-w-3xl text-balance text-4xl font-semibold leading-[1.1] tracking-tight text-heading-primary sm:text-5xl lg:text-[3.25rem]">
                 {BRAND_SLOGAN}
               </h1>
-              <p className="mt-4 max-w-2xl text-pretty text-subtext">
-                Sponsor up to two members on your front line. Your organisation can run 33 levels deep in the tree; commission-eligible depth follows platform rules—typically the first 20 levels.
+              <p className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-subtext sm:text-lg">
+                Sponsor two front-line partners, grow a deep organisation, and track commissions in one place—aligned with plan rules and transparent wallet flows.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <a className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-on-primary shadow-[0_1px_3px_rgba(252,72,28,0.08)] ring-1 ring-primary/30 transition hover:bg-primary-hover" href="#levels">
-                  Get Started
-                </a>
-                <a className="inline-flex items-center justify-center rounded-full ui-card px-6 py-3 text-sm font-medium text-foreground transition hover:bg-muted" href="#how-it-works">
-                  Learn More
-                </a>
-              </div>
-              <div className="mt-10 grid gap-6 sm:grid-cols-4">
-                <div className="ui-card rounded-2xl p-4">
-                  <div className="text-xs text-subtext">Directs</div>
-                  <div className="mt-2 text-2xl font-semibold">2</div>
-                </div>
-                <div className="ui-card rounded-2xl p-4">
-                  <div className="text-xs text-subtext">Levels</div>
-                  <div className="mt-2 text-2xl font-semibold">20</div>
-                </div>
-                <div className="ui-card rounded-2xl p-4">
-                  <div className="text-xs text-subtext">Growth</div>
-                  <div className="mt-2 text-2xl font-semibold">1 → 2</div>
-                </div>
-                <div className="ui-card rounded-2xl p-4">
-                  <div className="text-xs text-subtext">Plan type</div>
-                  <div className="mt-2 text-2xl font-semibold">Binary</div>
-                </div>
-              </div>
-            </div>
-            <div className="ui-card rounded-3xl p-6">
-              <div className="text-sm text-subtext">Plan snapshot</div>
-              <div className="mt-2 text-2xl font-semibold">Binary network limits</div>
-              <div className="mt-6 grid gap-4">
-                <div className="ui-inset flex items-center justify-between p-4">
-                  <span className="text-sm text-subtext">Direct slots (per member)</span>
-                  <span className="text-lg font-semibold text-foreground">2</span>
-                </div>
-                <div className="ui-inset flex items-center justify-between p-4">
-                  <span className="text-sm text-subtext">Tree depth (visible)</span>
-                  <span className="text-lg font-semibold text-foreground">Up to 33</span>
-                </div>
-                <div className="ui-inset flex items-center justify-between p-4">
-                  <span className="text-sm text-subtext">Commission depth</span>
-                  <span className="text-lg font-semibold text-foreground">Levels 1–20</span>
-                </div>
-              </div>
-              <div className="ui-inset mt-6 p-4">
-                <div className="text-xs uppercase text-subtext">Payout window</div>
-                <div className="mt-2 text-2xl font-semibold">First 20 levels</div>
-                <div className="mt-3 text-sm text-subtext">
-                  Volume and bonuses follow the compensation plan; deeper levels in the tree are for structure and reporting where enabled.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="levels" className="mx-auto mt-16 max-w-7xl px-4 pb-24 sm:mt-24 sm:px-6">
-        <div className="ui-section rounded-3xl p-6 sm:p-8">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h2 className="text-2xl font-semibold text-heading-secondary">Level explorer</h2>
-              <p className="mt-1 text-sm text-subtext">See how many nodes appear at each binary level before you invite your team.</p>
-            </div>
-            <div className="flex w-full max-w-md items-center gap-4">
-              <input
-                type="range"
-                min={0}
-                max={maxLevel}
-                value={level}
-                onChange={(e) => {
-                  setLevel(parseInt(e.target.value, 10));
-                  setShowGrid(true);
-                }}
-                onMouseDown={() => setShowGrid(true)}
-                onTouchStart={() => setShowGrid(true)}
-                className="w-full accent-primary"
-              />
-              <div className="flex w-20 items-center justify-center rounded-md bg-card px-3 py-2 text-sm ring-1 ring-ring">
-                L{level}
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-8 grid gap-6 sm:grid-cols-3">
-            <div className="ui-card rounded-2xl p-5">
-              <div className="text-sm text-subtext">Total nodes at L{level}</div>
-              <div className="mt-1 text-2xl font-semibold">{totalAtLevel(level).toLocaleString()}</div>
-            </div>
-            <div className="ui-card rounded-2xl p-5">
-              <div className="text-sm text-subtext">New nodes on L{level}</div>
-              <div className="mt-1 text-2xl font-semibold">{newAtLevel(level).toLocaleString()}</div>
-            </div>
-            <div className="ui-card rounded-2xl p-5">
-              <div className="text-sm text-subtext">% of L{maxLevel}</div>
-              <div className="mt-1 text-2xl font-semibold">{pctOfMax}%</div>
-            </div>
-          </div>
-
-          <div className="ui-card mt-8 rounded-2xl p-5">
-            {showGrid ? (
-              <>
-                <div className="flex items-center justify-between">
-                  <div className="text-sm text-subtext">Visual Preview</div>
-                  <div className="text-xs text-subtext">Showing up to L{level}</div>
-                </div>
-                <div className="mt-5 max-h-[600px] overflow-y-auto">
-                  <TreePreview depth={level} />
-                </div>
-                <div className="mt-6 h-3 w-full rounded-full bg-muted ring-1 ring-ring">
-                  <div className="h-3 rounded-full bg-primary" style={{ width: `${Math.min(100, pctOfMax)}%` }} />
-                </div>
-              </>
-            ) : (
-              <div className="flex flex-col items-center justify-center gap-4 rounded-2xl bg-muted p-8 text-center ring-1 ring-ring">
-                <div className="text-sm text-subtext">Move the slider to preview levels</div>
+              <div className="mt-9 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
-                  onClick={() => setShowGrid(true)}
-                  className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2 text-sm font-medium text-on-primary shadow-[0_1px_3px_rgba(252,72,28,0.08)] ring-1 ring-primary/30 transition hover:bg-primary-hover"
+                  onClick={openSignup}
+                  className="inline-flex items-center justify-center rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-on-primary shadow-[0_4px_24px_rgba(252,72,28,0.25)] ring-1 ring-primary/40 transition hover:bg-primary-hover"
                 >
-                  Show Preview
+                  Create free account
                 </button>
+                <a
+                  className="inline-flex items-center justify-center rounded-full border border-ring bg-card/60 px-7 py-3.5 text-sm font-medium text-foreground backdrop-blur-sm transition hover:bg-muted"
+                  href="#how-it-works"
+                >
+                  How it works
+                </a>
               </div>
-            )}
+              <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="group relative overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-card/95 to-background-alt/90 p-5 ring-1 ring-primary/10 transition hover:border-primary/35">
+                  <FaUsers className="mb-3 text-lg text-primary" aria-hidden />
+                  <div className="text-xs font-medium uppercase tracking-wide text-subtext">Direct slots</div>
+                  <div className="mt-1 text-3xl font-semibold tabular-nums text-foreground">2</div>
+                </div>
+                <div className="group relative overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-card/95 to-background-alt/90 p-5 ring-1 ring-primary/10 transition hover:border-primary/35">
+                  <FaLayerGroup className="mb-3 text-lg text-primary" aria-hidden />
+                  <div className="text-xs font-medium uppercase tracking-wide text-subtext">Pay depth</div>
+                  <div className="mt-1 text-3xl font-semibold tabular-nums text-foreground">20</div>
+                </div>
+                <div className="group relative overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-card/95 to-background-alt/90 p-5 ring-1 ring-primary/10 transition hover:border-primary/35">
+                  <FaHandshake className="mb-3 text-lg text-primary" aria-hidden />
+                  <div className="text-xs font-medium uppercase tracking-wide text-subtext">Legs</div>
+                  <div className="mt-1 text-2xl font-semibold text-foreground">Left &amp; right</div>
+                </div>
+                <div className="group relative overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-card/95 to-background-alt/90 p-5 ring-1 ring-primary/10 transition hover:border-primary/35">
+                  <FaShieldAlt className="mb-3 text-lg text-primary" aria-hidden />
+                  <div className="text-xs font-medium uppercase tracking-wide text-subtext">Structure</div>
+                  <div className="mt-1 text-2xl font-semibold text-foreground">Binary</div>
+                </div>
+              </div>
+            </div>
+            <div className="relative overflow-hidden rounded-3xl border border-primary/20 bg-gradient-to-b from-card/90 via-card/70 to-background-alt/95 p-1 shadow-[0_24px_80px_rgba(0,0,0,0.35)] ring-1 ring-primary/15">
+              <div className="rounded-[1.35rem] bg-card/90 p-6 sm:p-8">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <div className="text-xs font-semibold uppercase tracking-wider text-primary/90">Comp plan</div>
+                    <h2 className="mt-1 text-xl font-semibold text-foreground sm:text-2xl">At a glance</h2>
+                  </div>
+                  <FaWallet className="h-8 w-8 shrink-0 text-primary/80" aria-hidden />
+                </div>
+                <ul className="mt-8 space-y-3">
+                  <li className="flex items-center justify-between gap-4 rounded-2xl border border-ring/80 bg-muted/50 px-4 py-3">
+                    <span className="text-sm text-subtext">Directs per member</span>
+                    <span className="text-lg font-semibold tabular-nums">2</span>
+                  </li>
+                  <li className="flex items-center justify-between gap-4 rounded-2xl border border-ring/80 bg-muted/50 px-4 py-3">
+                    <span className="text-sm text-subtext">Tree view depth</span>
+                    <span className="text-lg font-semibold">Up to 33</span>
+                  </li>
+                  <li className="flex items-center justify-between gap-4 rounded-2xl border border-ring/80 bg-muted/50 px-4 py-3">
+                    <span className="text-sm text-subtext">Typical commission depth</span>
+                    <span className="text-lg font-semibold">1–20</span>
+                  </li>
+                </ul>
+                <div className="mt-6 rounded-2xl border border-dashed border-primary/35 bg-primary/5 p-5">
+                  <p className="text-sm leading-relaxed text-subtext">
+                    Payouts follow the official compensation plan. Deeper rows in the tree may be shown for placement and reporting only.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <section id="how-it-works" className="mx-auto max-w-7xl px-4 pb-24 sm:px-6">
-        <div className="ui-section rounded-3xl p-6 sm:p-8">
-          <h2 className="text-2xl font-semibold text-heading-secondary">How it works</h2>
-          <p className="mt-2 max-w-3xl text-sm text-subtext">
-            Three steps to participate in this binary MLM programme: get placed, fund your wallet if required, and build two strong legs.
-          </p>
-          <div className="mt-6 grid gap-6 sm:grid-cols-3">
-            <div className="ui-card rounded-2xl p-5">
-              <div className="text-sm text-subtext">1 · Join &amp; placement</div>
-              <div className="mt-1 text-lg">Sign up with a referrer code so you are added left or right in their binary tree.</div>
+        <div className="rounded-3xl border border-ring/60 bg-gradient-to-br from-background-alt/80 via-card/40 to-background-alt/90 p-6 shadow-inner ring-1 ring-ring/50 sm:p-10">
+          <div className="max-w-2xl">
+            <h2 className="text-3xl font-semibold tracking-tight text-heading-secondary">How it works</h2>
+            <p className="mt-3 text-base leading-relaxed text-subtext">
+              Get placed in the binary tree, fund your wallet when needed, and build balanced volume on both legs—bonuses follow the plan published in your back office.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-5 sm:grid-cols-3">
+            <div className="relative overflow-hidden rounded-2xl border border-l-4 border-l-primary border-ring/70 bg-card/80 p-6 shadow-sm transition hover:border-ring hover:shadow-md">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/15 text-sm font-bold text-primary">1</div>
+              <h3 className="mt-4 text-lg font-semibold text-foreground">Join &amp; placement</h3>
+              <p className="mt-2 text-sm leading-relaxed text-subtext">
+                Sign up with a referrer code so you are placed left or right in their binary tree.
+              </p>
             </div>
-            <div className="ui-card rounded-2xl p-5">
-              <div className="text-sm text-subtext">2 · Network depth</div>
-              <div className="mt-1 text-lg">Your organisation can grow many levels deep; bonuses typically follow levels 1–20.</div>
+            <div className="relative overflow-hidden rounded-2xl border border-l-4 border-l-primary border-ring/70 bg-card/80 p-6 shadow-sm transition hover:border-ring hover:shadow-md">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/15 text-sm font-bold text-primary">2</div>
+              <h3 className="mt-4 text-lg font-semibold text-foreground">Grow the network</h3>
+              <p className="mt-2 text-sm leading-relaxed text-subtext">
+                Your organisation can extend many levels; eligible bonuses are usually counted on the first 20 levels per policy.
+              </p>
             </div>
-            <div className="ui-card rounded-2xl p-5">
-              <div className="text-sm text-subtext">3 · Wallet &amp; payouts</div>
-              <div className="mt-1 text-lg">Deposit, track commissions, and withdraw according to verification and admin approval.</div>
+            <div className="relative overflow-hidden rounded-2xl border border-l-4 border-l-primary border-ring/70 bg-card/80 p-6 shadow-sm transition hover:border-ring hover:shadow-md">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/15 text-sm font-bold text-primary">3</div>
+              <h3 className="mt-4 text-lg font-semibold text-foreground">Wallet &amp; payouts</h3>
+              <p className="mt-2 text-sm leading-relaxed text-subtext">
+                Deposit, earn commissions, and withdraw through verification and admin approval—same flow on desktop or mobile.
+              </p>
             </div>
           </div>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <a className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-on-primary shadow-[0_1px_3px_rgba(252,72,28,0.08)] ring-1 ring-primary/30 transition hover:bg-primary-hover" href="#levels">
-              Explore Levels
-            </a>
-            <a className="inline-flex items-center justify-center rounded-full ui-card px-6 py-3 text-sm font-medium text-foreground transition hover:bg-background" href="#">
-              Contact
+          <div className="mt-10 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={openSignup}
+              className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-on-primary shadow-[0_1px_3px_rgba(252,72,28,0.12)] ring-1 ring-primary/35 transition hover:bg-primary-hover"
+            >
+              Join now
+            </button>
+            <a
+              className="inline-flex items-center justify-center rounded-full border border-ring bg-muted/60 px-6 py-3 text-sm font-medium text-foreground transition hover:bg-muted"
+              href="#faqs"
+            >
+              Read FAQs
             </a>
           </div>
         </div>
       </section>
 
       <section id="faqs" className="mx-auto max-w-7xl px-4 pb-24 sm:px-6">
-        <div className="ui-card rounded-3xl p-6 sm:p-8">
-          <h2 className="text-2xl font-semibold text-heading-secondary">FAQs</h2>
-          <div className="mt-6">
+        <div className="overflow-hidden rounded-3xl border border-ring/70 bg-gradient-to-b from-card/90 to-background-alt/95 p-6 sm:p-10">
+          <h2 className="text-3xl font-semibold tracking-tight text-heading-secondary">FAQs</h2>
+          <p className="mt-2 max-w-xl text-sm text-subtext">Straight answers about the binary structure, payouts, and using the platform.</p>
+          <div className="mt-8 divide-y divide-ring/80 rounded-2xl border border-ring/60 bg-muted/30">
             {faqsData.map((item, i) => {
               const open = openFaqs.includes(i);
               return (
-                <div key={i} className="rounded-2xl bg-muted ring-1 ring-ring mb-4">
+                <div key={i} className="px-1">
                   <button
                     type="button"
                     onClick={() => toggleFaq(i)}
-                    className="flex w-full items-center justify-between px-5 py-4 text-left"
+                    className="flex w-full items-start justify-between gap-4 px-4 py-4 text-left sm:px-5 sm:py-5"
                     aria-expanded={open}
                   >
-                    <span className="text-base font-medium text-foreground">{item.q}</span>
-                    <span className="ui-card rounded-full px-3 py-1 text-sm text-subtext">
-                      {open ? "Hide" : "Show"}
+                    <span className="text-base font-medium leading-snug text-foreground">{item.q}</span>
+                    <span
+                      className={`mt-0.5 shrink-0 rounded-lg px-2.5 py-1 text-xs font-semibold uppercase tracking-wide ring-1 transition ${
+                        open ? "bg-primary/15 text-primary ring-primary/30" : "bg-card text-subtext ring-ring"
+                      }`}
+                    >
+                      {open ? "−" : "+"}
                     </span>
                   </button>
                   <div
-                    className={`px-5 transition-[max-height,opacity] duration-300 ease-out ${open ? "max-h-40 opacity-100" : "max-h-0 opacity-0"}`}
+                    className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
                   >
-                    <div className="pb-4 text-sm text-subtext">{item.a}</div>
+                    <div className="overflow-hidden">
+                      <div className="px-4 pb-4 text-sm leading-relaxed text-subtext sm:px-5">{item.a}</div>
+                    </div>
                   </div>
                 </div>
               );
@@ -671,37 +689,41 @@ function HomeContent() {
       </section>
 
       <section id="testimonials" className="mx-auto max-w-7xl px-4 pb-24 sm:px-6">
-        <div className="ui-card rounded-3xl p-6 sm:p-8">
-          <h2 className="text-2xl font-semibold text-heading-secondary">Testimonials</h2>
-          <div className="mt-6 relative overflow-hidden rounded-2xl bg-muted ring-1 ring-ring">
+        <div className="rounded-3xl border border-ring/60 bg-card/40 p-6 sm:p-10">
+          <h2 className="text-3xl font-semibold tracking-tight text-heading-secondary">Member stories</h2>
+          <p className="mt-2 text-sm text-subtext">What people say about onboarding and day-to-day use.</p>
+          <div className="mt-8 relative overflow-hidden rounded-2xl border border-primary/15 bg-gradient-to-br from-muted/80 to-background-alt/90 shadow-inner">
             <div
               className="flex w-full transition-transform duration-500 ease-out"
               style={{ transform: `translateX(-${tIndex * 100}%)` }}
             >
               {testimonialsData.map((t, i) => (
-                <div key={i} className="w-full shrink-0 p-6 sm:px-14">
-                  <div className="ui-card rounded-2xl p-6">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-sm font-semibold text-on-primary">
+                <div key={i} className="w-full shrink-0 p-5 sm:p-10 sm:px-16">
+                  <blockquote className="relative rounded-2xl border border-ring/50 bg-card/70 p-6 shadow-sm sm:p-8">
+                    <span className="absolute left-6 top-4 font-display text-4xl leading-none text-primary/25" aria-hidden>
+                      “
+                    </span>
+                    <div className="relative flex items-center gap-4">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-base font-bold text-on-primary shadow-md">
                         {t.initials}
                       </div>
                       <div>
-                        <div className="text-sm font-medium text-foreground">{t.name}</div>
+                        <cite className="not-italic text-base font-semibold text-foreground">{t.name}</cite>
                         <div className="text-xs text-subtext">{t.city}</div>
                       </div>
                     </div>
-                    <div className="mt-4 text-sm text-subtext">{t.text}</div>
-                  </div>
+                    <p className="relative mt-5 text-sm leading-relaxed text-subtext">{t.text}</p>
+                  </blockquote>
                 </div>
               ))}
             </div>
-            <div className="absolute inset-x-0 bottom-2 flex items-center justify-center gap-2">
+            <div className="absolute inset-x-0 bottom-3 flex items-center justify-center gap-2">
               {testimonialsData.map((_, i) => (
                 <button
                   key={i}
                   type="button"
                   onClick={() => setTIndex(i)}
-                  className={`h-2 w-2 rounded-full ${tIndex === i ? "bg-primary" : "bg-ring"}`}
+                  className={`h-2.5 w-2.5 rounded-full transition ${tIndex === i ? "bg-primary shadow-[0_0_8px_rgba(252,72,28,0.45)]" : "bg-ring hover:bg-subtext/50"}`}
                   aria-label={`Slide ${i + 1}`}
                 />
               ))}
@@ -710,7 +732,7 @@ function HomeContent() {
               <button
                 type="button"
                 onClick={() => setTIndex((idx) => (idx - 1 + testimonialsData.length) % testimonialsData.length)}
-                className="ml-2 inline-flex h-9 w-9 items-center justify-center rounded-full ui-card text-foreground transition hover:bg-background"
+                className="ml-2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-ring/80 bg-card/90 text-lg text-foreground shadow-sm transition hover:bg-muted"
                 aria-label="Previous"
               >
                 ‹
@@ -720,7 +742,7 @@ function HomeContent() {
               <button
                 type="button"
                 onClick={() => setTIndex((idx) => (idx + 1) % testimonialsData.length)}
-                className="mr-2 inline-flex h-9 w-9 items-center justify-center rounded-full ui-card text-foreground transition hover:bg-background"
+                className="mr-2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-ring/80 bg-card/90 text-lg text-foreground shadow-sm transition hover:bg-muted"
                 aria-label="Next"
               >
                 ›
@@ -730,28 +752,75 @@ function HomeContent() {
         </div>
       </section>
 
-      <footer className="mx-auto max-w-7xl px-6 pb-12">
-        <div className="ui-section flex flex-col items-center justify-between gap-6 rounded-3xl p-8 text-sm text-subtext sm:flex-row">
-          <div className="flex flex-col items-center gap-2 sm:items-start">
-            <div className="text-lg font-bold text-foreground">Earn While Sleeping</div>
-            <div>© {new Date().getFullYear()} All rights reserved</div>
+      <footer className="border-t border-ring/60 bg-background-alt/40">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr] lg:gap-12">
+            <div>
+              <div className="flex items-center gap-3">
+                <img src="/earn-while-sleeping-logo.png" alt="" className="h-10 w-auto object-contain" />
+                <span className="text-lg font-semibold text-foreground">Earn While Sleeping</span>
+              </div>
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-subtext">
+                A binary networking experience with clear placement, wallet tools, and support for growing both legs responsibly.
+              </p>
+            </div>
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-wider text-subtext">Explore</div>
+              <ul className="mt-4 space-y-3 text-sm">
+                <li>
+                  <Link href="/about" className="text-foreground/90 transition hover:text-primary">
+                    About
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/terms" className="text-foreground/90 transition hover:text-primary">
+                    Terms &amp; conditions
+                  </Link>
+                </li>
+                <li>
+                  <a href="#how-it-works" className="text-foreground/90 transition hover:text-primary">
+                    How it works
+                  </a>
+                </li>
+                <li>
+                  <a href="#faqs" className="text-foreground/90 transition hover:text-primary">
+                    FAQs
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-wider text-subtext">Account</div>
+              <ul className="mt-4 space-y-3 text-sm">
+                <li>
+                  <button type="button" onClick={openLogin} className="text-left text-foreground/90 transition hover:text-primary">
+                    Log in
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAuthMode("signup");
+                      setAuthOpen(true);
+                    }}
+                    className="text-left text-foreground/90 transition hover:text-primary"
+                  >
+                    Create account
+                  </button>
+                </li>
+                <li>
+                  <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-200/90">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden />
+                    Platform live
+                  </span>
+                </li>
+              </ul>
+            </div>
           </div>
-          
-          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 font-medium">
-            <Link href="/about" className="transition hover:text-primary">About Us</Link>
-            <Link href="/terms" className="transition hover:text-primary">Terms & Conditions</Link>
-            <button 
-              type="button" 
-              onClick={() => { setAuthMode("signup"); setAuthOpen(true); }} 
-              className="transition hover:text-primary"
-            >
-              Join Network
-            </button>
-          </div>
-
-          <div className="ui-pill inline-flex items-center gap-2 px-4 py-2">
-            <span className="h-3 w-3 animate-pulse rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.45)]" aria-hidden />
-            <span className="text-xs font-semibold uppercase tracking-wider text-primary">Live Platform</span>
+          <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-ring/50 pt-8 text-center text-xs text-subtext sm:flex-row sm:text-left">
+            <span>© {new Date().getFullYear()} Earn While Sleeping. All rights reserved.</span>
+            <span className="max-w-md sm:text-right">Participation is subject to terms, verification, and regional rules.</span>
           </div>
         </div>
       </footer>
@@ -775,7 +844,14 @@ function HomeContent() {
             </div>
           ) : null}
           <div className={`relative w-full ui-card rounded-3xl p-6 transition-all duration-300 ${isSignupForm ? "max-w-2xl max-h-[90vh] overflow-y-auto custom-scrollbar" : "max-w-md"}`}>
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex justify-center">
+              <img
+                src="/earn-while-sleeping-logo.png"
+                alt="Earn While Sleeping"
+                className="h-12 w-auto max-w-[min(100%,240px)] object-contain sm:h-14"
+              />
+            </div>
+            <div className="mt-4 flex items-start justify-between gap-4">
               <div>
                 <div className="text-2xl font-semibold">
                   {authMode === "login" ? "Login" : 
@@ -1357,124 +1433,5 @@ export default function Home() {
     <Suspense fallback={<div className="min-h-screen bg-transparent" />}>
       <HomeContent />
     </Suspense>
-  );
-}
-
-function TreePreview({ depth }: { depth: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [w, setW] = useState(320); // Responsive default
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const update = () => {
-      if (el.clientWidth > 0) {
-        setW(el.clientWidth);
-      }
-    };
-    update();
-    const timer = setTimeout(update, 100);
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("resize", update);
-      clearTimeout(timer);
-    };
-  }, []);
-  const visibleDepth = Math.min(depth, 7);
-  const rowH = 84;
-  const padY = 20;
-  const iconSize = 24;
-  const rows = useMemo(() => {
-    const r: Array<Array<{ x: number; y: number; idx: number }>> = [];
-    for (let level = 0; level <= visibleDepth; level += 1) {
-      const count = Math.pow(2, level);
-      const y = padY + level * rowH;
-      const pts = Array.from({ length: count }, (_, idx) => ({
-        x: Math.round(w * ((idx + 1) / (count + 1))),
-        y,
-        idx,
-      }));
-      r.push(pts);
-    }
-    return r;
-  }, [visibleDepth, w]);
-  const svgW = w;
-  const svgH = padY + visibleDepth * rowH + 20;
-  const lines: Array<{ x1: number; y1: number; x2: number; y2: number }> = [];
-  for (let l = 0; l < rows.length - 1; l += 1) {
-    const parents = rows[l];
-    const children = rows[l + 1];
-    for (let i = 0; i < parents.length; i += 1) {
-      const p = parents[i];
-      const cL = children[i * 2];
-      const cR = children[i * 2 + 1];
-      lines.push({ x1: p.x, y1: p.y + iconSize / 2, x2: cL.x, y2: cL.y - iconSize / 2 });
-      lines.push({ x1: p.x, y1: p.y + iconSize / 2, x2: cR.x, y2: cR.y - iconSize / 2 });
-    }
-  }
-  return (
-    <div ref={ref} className="relative mt-5 w-full overflow-hidden">
-      <svg width={svgW} height={svgH} className="block" style={{ maxWidth: "100%" }}>
-        {lines.map((ln, idx) => (
-          <line
-            key={idx}
-            x1={ln.x1}
-            y1={ln.y1}
-            x2={ln.x2}
-            y2={ln.y2}
-            stroke="var(--ring)"
-            strokeWidth={1.5}
-          />
-        ))}
-      </svg>
-      <div className="absolute inset-0">
-        {rows.flatMap((row, l) =>
-          row.map((pt, i) => (
-            <div
-              key={`n-${l}-${i}`}
-              className="absolute -translate-x-1/2 -translate-y-1/2"
-              style={{ left: pt.x, top: pt.y }}
-              title={`L${l} · Node ${i + 1}`}
-            >
-              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/15 ring-1 ring-ring">
-                <FaUser className="text-foreground" size={16} />
-              </div>
-            </div>
-          )),
-        )}
-      </div>
-
-      {depth > visibleDepth ? (
-        <div className="mt-6 rounded-2xl bg-muted p-4 ring-1 ring-ring">
-          <div className="text-xs text-subtext">Deep Levels (L{visibleDepth + 1} to L{depth}) · Compact Binary View</div>
-          <div className="mt-3 grid gap-3">
-            {Array.from({ length: depth - visibleDepth }, (_, i) => {
-              const level = visibleDepth + i + 1;
-              const nodes = Math.pow(2, level);
-              return (
-                <div key={level} className="ui-card rounded-xl px-3 py-3">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="text-sm font-medium text-foreground">Level {level}</div>
-                    <div className="text-xs text-subtext">{nodes.toLocaleString()} nodes</div>
-                  </div>
-                  <div className="mt-3 flex items-center justify-center gap-4">
-                    <div className="flex items-center justify-center rounded-full bg-primary/15 p-1.5 ring-1 ring-ring">
-                      <FaUser className="text-foreground" size={14} />
-                    </div>
-                    <div className="h-px w-8 bg-ring" />
-                    <div className="flex items-center justify-center rounded-full bg-primary/15 p-1.5 ring-1 ring-ring">
-                      <FaUser className="text-foreground" size={14} />
-                    </div>
-                    <div className="h-px w-8 bg-ring" />
-                    <div className="flex items-center justify-center rounded-full bg-primary/15 p-1.5 ring-1 ring-ring">
-                      <FaUser className="text-foreground" size={14} />
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      ) : null}
-    </div>
   );
 }

@@ -1206,7 +1206,6 @@ export default function UserDashboardPage() {
     };
   }, []);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [active, setActive] = useState<"home" | "network" | "wallet" | "settings" | "income" | "activation">("home");
   const [activating, setActivating] = useState(false);
   const activationInFlightRef = useRef(false);
@@ -1673,12 +1672,7 @@ export default function UserDashboardPage() {
   }, [gateSecondsLeft]);
 
   const handleMenuToggle = () => {
-    const lg = typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches;
-    if (lg) {
-      setSidebarCollapsed((v) => !v);
-    } else {
-      setMobileNavOpen(true);
-    }
+    setMobileNavOpen(true);
   };
 
   return (
@@ -1694,17 +1688,8 @@ export default function UserDashboardPage() {
             >
               ☰
             </button>
-            <button
-              type="button"
-              onClick={handleMenuToggle}
-              className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl ui-card hover:bg-muted lg:inline-flex"
-              aria-label="Toggle sidebar"
-              title="Toggle sidebar"
-            >
-              {sidebarCollapsed ? "›" : "‹"}
-            </button>
             <div className="flex min-w-0 items-center">
-              <img src="/ews-logo.svg" alt="Earn While Sleeping" className="block h-6 w-auto max-w-[200px] object-contain object-left sm:h-7" />
+              <img src="/earn-while-sleeping-logo.png" alt="Earn While Sleeping" className="block h-8 w-auto max-w-[min(100%,240px)] object-contain object-left sm:h-9" />
             </div>
           </div>
           <div className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
@@ -1776,132 +1761,142 @@ export default function UserDashboardPage() {
           </div>
         </div>
 
-        <div className={`mt-6 grid gap-6 w-full max-w-full overflow-hidden ${sidebarCollapsed ? "lg:grid-cols-[1fr]" : "lg:grid-cols-[260px_1fr]"}`}>
-          {!sidebarCollapsed && (
-          <aside className="hidden min-w-0 lg:block">
-            <div className="ui-card rounded-3xl p-3">
-              <div className="px-3 py-2 text-xs font-medium text-subtext">Menu</div>
-              <div className="mt-1 grid gap-1">
-                <button
-                  type="button"
-                  onClick={() => { setActive("home"); setWalletOpen(false); setProfileOpen(false); }}
-                  className={`flex items-center justify-between rounded-2xl px-4 py-3 text-left text-sm font-medium transition ${
-                    active === "home" ? "bg-muted text-foreground" : "text-subtext hover:bg-muted hover:text-foreground"
-                  }`}
+        <div className="mt-6 flex w-full max-w-full flex-col gap-6 overflow-x-hidden overflow-y-visible">
+          <nav
+            className="relative z-40 hidden w-full flex-wrap items-center gap-2 rounded-2xl border border-ring/60 bg-card/60 p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur-sm lg:flex"
+            aria-label="Dashboard sections"
+          >
+            {(
+              [
+                { key: "home" as const, label: "Home" },
+                { key: "network" as const, label: "My Network" },
+                { key: "income" as const, label: "Income History" },
+                { key: "activation" as const, label: "Activation Account" },
+              ] as const
+            ).map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => {
+                  setActive(item.key);
+                  setWalletOpen(false);
+                  setProfileOpen(false);
+                }}
+                className={`inline-flex min-h-[2.5rem] shrink-0 items-center justify-center rounded-xl px-4 py-2 text-sm font-medium transition ${
+                  active === item.key
+                    ? "bg-primary text-on-primary shadow-[0_1px_3px_rgba(252,72,28,0.15)] ring-1 ring-primary/40"
+                    : "text-subtext hover:bg-muted hover:text-foreground"
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+            <div className="relative z-50">
+              <button
+                type="button"
+                onClick={() => {
+                  setWalletOpen((v) => !v);
+                  setProfileOpen(false);
+                }}
+                className={`inline-flex min-h-[2.5rem] items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-medium transition ${
+                  active === "wallet"
+                    ? "bg-primary text-on-primary shadow-[0_1px_3px_rgba(252,72,28,0.15)] ring-1 ring-primary/40"
+                    : "text-subtext hover:bg-muted hover:text-foreground"
+                }`}
+                aria-expanded={walletOpen}
+              >
+                Wallet
+                <span className={`text-xs opacity-80 transition ${walletOpen ? "rotate-180" : ""}`}>▼</span>
+              </button>
+              {walletOpen ? (
+                <div
+                  className="absolute left-0 top-[calc(100%+6px)] z-50 min-w-[min(100vw-2rem,17rem)] rounded-2xl border border-ring/80 bg-card p-2 shadow-xl ring-1 ring-ring"
+                  role="menu"
                 >
-                  <span>Home</span>
-                  {active === "home" ? <span className="text-primary">●</span> : null}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => { setActive("network"); setWalletOpen(false); setProfileOpen(false); }}
-                  className={`flex items-center justify-between rounded-2xl px-4 py-3 text-left text-sm font-medium transition ${
-                    active === "network" ? "bg-muted text-foreground" : "text-subtext hover:bg-muted hover:text-foreground"
-                  }`}
-                >
-                  <span>My Network</span>
-                  {active === "network" ? <span className="text-primary">●</span> : null}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => { setActive("income"); setWalletOpen(false); setProfileOpen(false); }}
-                  className={`flex items-center justify-between rounded-2xl px-4 py-3 text-left text-sm font-medium transition ${
-                    active === "income" ? "bg-muted text-foreground" : "text-subtext hover:bg-muted hover:text-foreground"
-                  }`}
-                >
-                  <span>Income History</span>
-                  {active === "income" ? <span className="text-primary">●</span> : null}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => { setActive("activation"); setWalletOpen(false); setProfileOpen(false); }}
-                  className={`flex items-center justify-between rounded-2xl px-4 py-3 text-left text-sm font-medium transition ${
-                    active === "activation" ? "bg-muted text-foreground" : "text-subtext hover:bg-muted hover:text-foreground"
-                  }`}
-                >
-                  <span>Activation Account</span>
-                  {active === "activation" ? <span className="text-primary">●</span> : null}
-                </button>
-                <div className="grid gap-1">
-                  <button
-                    type="button"
-                    onClick={() => { setWalletOpen((v) => !v); setProfileOpen(false); }}
-                    className={`flex items-center justify-between rounded-2xl px-4 py-3 text-left text-sm font-medium transition ${
-                      active === "wallet" ? "bg-muted text-foreground" : "text-subtext hover:bg-muted hover:text-foreground"
-                    }`}
-                    aria-expanded={walletOpen}
-                  >
-                    <span>Wallet</span>
-                    <span className={`transition-transform ${walletOpen ? "rotate-90" : ""}`}>›</span>
-                  </button>
-                  <div className={`ml-2 grid overflow-hidden transition-[grid-template-rows,opacity] duration-200 ${walletOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"}`}>
-                    <div className="min-h-0 overflow-hidden rounded-2xl bg-background ring-1 ring-ring">
-                      {[
-                        { key: "deposit", label: "Deposit Funds" },
-                        { key: "depositHistory", label: "Deposit History" },
-                        { key: "withdraw", label: "Withdraw Funds" },
-                        { key: "withdrawHistory", label: "Withdrawal History" },
-                        { key: "p2pTransfer", label: "P2P Fund Transfer" },
-                        { key: "internalTransfer", label: "Transfer Between Accounts" },
-                        { key: "p2pHistory", label: "P2P History" },
-                      ].map((i) => (
-                        <button
-                          key={i.key}
-                          type="button"
-                          onClick={() => { setActive("wallet"); setWalletTab(i.key as typeof walletTab); }}
-                          className={`flex w-full items-center justify-between px-4 py-2 text-left text-sm transition ${
-                            active === "wallet" && walletTab === (i.key as typeof walletTab)
-                              ? "bg-muted text-foreground"
-                              : "text-subtext hover:bg-muted hover:text-foreground"
-                          }`}
-                        >
-                          <span>{i.label}</span>
-                          {active === "wallet" && walletTab === (i.key as typeof walletTab) ? <span className="text-primary">●</span> : null}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
+                  {[
+                    { key: "deposit" as const, label: "Deposit Funds" },
+                    { key: "depositHistory" as const, label: "Deposit History" },
+                    { key: "withdraw" as const, label: "Withdraw Funds" },
+                    { key: "withdrawHistory" as const, label: "Withdrawal History" },
+                    { key: "p2pTransfer" as const, label: "P2P Fund Transfer" },
+                    { key: "internalTransfer" as const, label: "Transfer Between Accounts" },
+                    { key: "p2pHistory" as const, label: "P2P History" },
+                  ].map((i) => (
+                    <button
+                      key={i.key}
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setActive("wallet");
+                        setWalletTab(i.key);
+                        setWalletOpen(false);
+                      }}
+                      className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm transition ${
+                        active === "wallet" && walletTab === i.key
+                          ? "bg-muted font-medium text-foreground"
+                          : "text-subtext hover:bg-muted hover:text-foreground"
+                      }`}
+                    >
+                      <span>{i.label}</span>
+                      {active === "wallet" && walletTab === i.key ? <span className="text-primary">●</span> : null}
+                    </button>
+                  ))}
                 </div>
-                <div className="grid gap-1">
-                  <button
-                    type="button"
-                    onClick={() => { setProfileOpen((v) => !v); setWalletOpen(false); }}
-                    className={`flex items-center justify-between rounded-2xl px-4 py-3 text-left text-sm font-medium transition ${
-                      active === "settings" ? "bg-muted text-foreground" : "text-subtext hover:bg-muted hover:text-foreground"
-                    }`}
-                    aria-expanded={profileOpen}
-                  >
-                    <span>My Profile</span>
-                    <span className={`transition-transform ${profileOpen ? "rotate-90" : ""}`}>›</span>
-                  </button>
-                  <div className={`ml-2 grid overflow-hidden transition-[grid-template-rows,opacity] duration-200 ${profileOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"}`}>
-                    <div className="min-h-0 overflow-hidden rounded-2xl bg-background ring-1 ring-ring">
-                      {[
-                        { key: "profile", label: "Update Profile" },
-                        { key: "withdrawAddress", label: "Withdrawal Address" },
-                        { key: "security", label: "Security Code" },
-                      ].map((i) => (
-                        <button
-                          key={i.key}
-                          type="button"
-                          onClick={() => { setActive("settings"); setProfileTab(i.key as typeof profileTab); }}
-                          className={`flex w-full items-center justify-between px-4 py-2 text-left text-sm transition ${
-                            active === "settings" && profileTab === (i.key as typeof profileTab)
-                              ? "bg-muted text-foreground"
-                              : "text-subtext hover:bg-muted hover:text-foreground"
-                          }`}
-                        >
-                          <span>{i.label}</span>
-                          {active === "settings" && profileTab === (i.key as typeof profileTab) ? <span className="text-primary">●</span> : null}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
+              ) : null}
             </div>
+            <div className="relative z-50">
+              <button
+                type="button"
+                onClick={() => {
+                  setProfileOpen((v) => !v);
+                  setWalletOpen(false);
+                }}
+                className={`inline-flex min-h-[2.5rem] items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-medium transition ${
+                  active === "settings"
+                    ? "bg-primary text-on-primary shadow-[0_1px_3px_rgba(252,72,28,0.15)] ring-1 ring-primary/40"
+                    : "text-subtext hover:bg-muted hover:text-foreground"
+                }`}
+                aria-expanded={profileOpen}
+              >
+                My Profile
+                <span className={`text-xs opacity-80 transition ${profileOpen ? "rotate-180" : ""}`}>▼</span>
+              </button>
+              {profileOpen ? (
+                <div
+                  className="absolute right-0 top-[calc(100%+6px)] z-50 min-w-[min(100vw-2rem,15rem)] rounded-2xl border border-ring/80 bg-card p-2 shadow-xl ring-1 ring-ring"
+                  role="menu"
+                >
+                  {([
+                    { key: "profile" as const, label: "Update Profile" },
+                    { key: "withdrawAddress" as const, label: "Withdrawal Address" },
+                    { key: "security" as const, label: "Security Code" },
+                  ] as const).map((i) => (
+                    <button
+                      key={i.key}
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setActive("settings");
+                        setProfileTab(i.key);
+                        setProfileOpen(false);
+                      }}
+                      className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm transition ${
+                        active === "settings" && profileTab === i.key
+                          ? "bg-muted font-medium text-foreground"
+                          : "text-subtext hover:bg-muted hover:text-foreground"
+                      }`}
+                    >
+                      <span>{i.label}</span>
+                      {active === "settings" && profileTab === i.key ? <span className="text-primary">●</span> : null}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          </nav>
 
-            <div className="mt-6 ui-card rounded-3xl p-5">
+          <div className="relative z-10 hidden min-w-0 lg:block">
+            <div className="ui-card rounded-3xl p-5">
               <div className="text-xs text-subtext">
                 {referralGate?.state !== "unverified" && profile?.status !== "admin" && directReferrals >= 2 ? "User" : "Referral Link"}
               </div>
@@ -1956,16 +1951,8 @@ export default function UserDashboardPage() {
                 </>
               )}
             </div>
-            <button
-              type="button"
-              onClick={() => signOut({ callbackUrl: getAuthRedirectUrl("/") })}
-              className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-2xl bg-muted px-5 text-sm font-medium text-foreground ring-1 ring-ring transition hover:bg-secondary"
-            >
-              Logout
-            </button>
-          </aside>
-          )}
-          
+          </div>
+
           <div className="lg:hidden">
             <div className="min-w-0 ui-card rounded-3xl p-5">
               <div className="text-xs text-subtext">
@@ -2026,7 +2013,7 @@ export default function UserDashboardPage() {
             </div>
           </div>
 
-          <main className="min-w-0 flex-1 space-y-6 overflow-hidden">
+          <main className="relative z-10 min-w-0 flex-1 space-y-6 overflow-hidden">
             {active === "home" && (
               <div className="space-y-6">
                 <div className="ui-card rounded-3xl p-6 sm:p-8 overflow-hidden">

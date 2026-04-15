@@ -39,8 +39,14 @@ export default function AdminLoginForm() {
     <div className="min-h-screen flex items-center justify-center bg-transparent">
       <div className="w-full max-w-md p-6">
         <div className="ui-card rounded-3xl p-8">
-          <h1 className="text-center text-2xl font-semibold text-heading-primary">Earn While Sleeping</h1>
-          <p className="mt-1 text-center text-sm font-medium text-subtext">Admin login</p>
+          <div className="flex justify-center">
+            <img
+              src="/earn-while-sleeping-logo.png"
+              alt="Earn While Sleeping"
+              className="h-16 w-auto max-w-[min(100%,280px)] object-contain"
+            />
+          </div>
+          <h1 className="mt-4 text-center text-xl font-semibold text-heading-primary">Admin login</h1>
           <p className="mt-2 mb-6 text-center text-sm text-subtext">
             Sign in with a staff account to manage members, deposits, and withdrawals.
           </p>

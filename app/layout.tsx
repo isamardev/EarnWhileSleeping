@@ -10,7 +10,10 @@ export const metadata: Metadata = {
   },
   description:
     "Earn While Sleeping — binary referral network, team growth, deposits and withdrawals in one place.",
-  /* Favicon: `app/icon.svg` (Earn While Sleeping mark) — picked up automatically by Next.js */
+  icons: {
+    icon: [{ url: "/earn-while-sleeping-logo.png", type: "image/png" }],
+    apple: [{ url: "/earn-while-sleeping-logo.png" }],
+  },
 };
 
 export const viewport: Viewport = {

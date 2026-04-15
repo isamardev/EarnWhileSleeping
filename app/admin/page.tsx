@@ -36,7 +36,14 @@ export default function AdminPage() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-transparent p-6">
         <div className="ui-card w-full max-w-md rounded-3xl p-8 text-center">
-          <div className="text-lg font-semibold text-foreground">No admin panel access</div>
+          <div className="flex justify-center">
+            <img
+              src="/earn-while-sleeping-logo.png"
+              alt="Earn While Sleeping"
+              className="h-12 w-auto max-w-[min(100%,240px)] object-contain"
+            />
+          </div>
+          <div className="mt-4 text-lg font-semibold text-foreground">No admin panel access</div>
           <p className="mt-2 text-sm text-subtext">
             This account has no sections assigned. Ask a super admin to set a role for you.
           </p>
