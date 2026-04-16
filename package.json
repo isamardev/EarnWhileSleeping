@@ -1,5 +1,5 @@
 {
-  "name": "my-mlm-app",
+  "name": "dazzle-posh",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -15,7 +15,8 @@
     "postinstall": "node scripts/prisma-setup.cjs",
     "start": "node ./scripts/start-production.cjs",
     "start:only": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "logo:transparent": "node scripts/remove-logo-bg.cjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^0.10.4",
@@ -49,6 +50,7 @@
     "@types/ws": "^8.5.13",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
+    "sharp": "^0.34.5",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

@@ -41,8 +41,8 @@ export default function AdminLoginForm() {
         <div className="ui-card rounded-3xl p-8">
           <div className="flex justify-center">
             <img
-              src="/earn-while-sleeping-logo.png"
-              alt="Earn While Sleeping"
+              src="/finalLogo.png"
+              alt="Dazzle Posh"
               className="h-16 w-auto max-w-[min(100%,280px)] object-contain"
             />
           </div>

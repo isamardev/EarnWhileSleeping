@@ -44,7 +44,7 @@ function main() {
     process.exit(1);
   }
   // `NEXT_USE_TEMP_DIST=1` is for `npm run dev` on Windows only; if it stays set (e.g. from `.env`),
-  // `next build` writes to %TEMP%/mlm-marketing-next and TypeScript can fail on generated paths.
+  // `next build` writes to %TEMP%/dazzle-posh-next and TypeScript can fail on generated paths.
   const nextBuildEnv = { ...process.env, CI: process.env.CI || "1" };
   delete nextBuildEnv.NEXT_USE_TEMP_DIST;
   run("Next.js webpack build", process.execPath, [nextBin, "build", "--webpack"], nextBuildEnv);

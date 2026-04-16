@@ -30,7 +30,7 @@ export default function TermsPage() {
     },
     {
       title: "7. Limitation of Liability",
-      content: "Earn While Sleeping shall not be liable for any direct, indirect, incidental, or consequential damages resulting from the use or inability to use our services."
+      content: "Dazzle Posh shall not be liable for any direct, indirect, incidental, or consequential damages resulting from the use or inability to use our services."
     }
   ];
 
@@ -73,7 +73,7 @@ export default function TermsPage() {
 
       <footer className="mx-auto max-w-7xl px-6 py-12">
         <div className="ui-section flex flex-col items-center justify-between gap-4 rounded-2xl p-6 text-sm text-subtext sm:flex-row">
-          <div>© {new Date().getFullYear()} Earn While Sleeping</div>
+          <div>© {new Date().getFullYear()} Dazzle Posh</div>
           <div className="inline-flex items-center gap-2">
             <span className="h-3 w-3 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.45)]" aria-hidden />
             <span>Gold premium theme</span>

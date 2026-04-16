@@ -10,7 +10,7 @@ import { getAuthRedirectUrl } from "@/lib/auth-redirect-url";
 
 const BLOCKED_MESSAGE = "You are blocked by admin. Contact customer support for help.";
 /** Hero headline / brand line */
-const BRAND_SLOGAN = "Earn while the network works for you";
+const BRAND_SLOGAN = "Let your network work for you";
 const COUNTRIES = [
   { name: "Afghanistan", code: "+93" },
   { name: "Albania", code: "+355" },
@@ -244,22 +244,22 @@ function HomeContent() {
   }, [toastMessage]);
   const testimonialsData = [
     {
-      initials: "AK",
-      name: "Ali Khan",
-      city: "Karachi",
-      text: "The dashboard made it easy to show new partners how the binary legs fill and why we focus on two strong directs.",
+      initials: "JM",
+      name: "James Mitchell",
+      city: "Austin, TX",
+      text: "I'm in Texas and the member dashboard just clicks—showing my left and right legs to prospects took one screen share. No guesswork on where people sit in the tree.",
     },
     {
-      initials: "MS",
-      name: "Mehak Shah",
-      city: "Lahore",
-      text: "Signup with a referrer code was smooth. I can see my place in the plan and track activity from the member dashboard.",
+      initials: "SR",
+      name: "Sarah Rivera",
+      city: "Miami, FL",
+      text: "Signed up with my sponsor's link from Florida; OTP and profile setup were quick. I check balances and team activity on my phone between errands—everything's in one place.",
     },
     {
-      initials: "HF",
-      name: "Haris Farooq",
-      city: "Islamabad",
-      text: "Deposits and withdrawals are clear. Having commission depth spelled out upfront avoids confusion with my downline.",
+      initials: "DK",
+      name: "David Kim",
+      city: "Seattle, WA",
+      text: "Funding my wallet and requesting payouts felt straightforward. The plan spells out how deep commissions run, so my group in the Pacific Northwest isn't asking me the same questions twice.",
     },
   ];
   const [tIndex, setTIndex] = useState(0);
@@ -405,11 +405,11 @@ function HomeContent() {
           <div className="flex items-center justify-between gap-3">
             <Link href="/" className="group flex min-w-0 items-center gap-3">
               <img
-                src="/earn-while-sleeping-logo.png"
-                alt="Earn While Sleeping"
+                src="/finalLogo.png"
+                alt="Dazzle Posh"
                 className="h-9 w-auto shrink-0 object-contain sm:h-10"
               />
-              <span className="hidden truncate text-sm font-semibold tracking-tight text-foreground sm:inline">Earn While Sleeping</span>
+              <span className="hidden truncate text-sm font-semibold tracking-tight text-foreground sm:inline">Dazzle Posh</span>
             </Link>
             <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
               <Link
@@ -691,7 +691,7 @@ function HomeContent() {
       <section id="testimonials" className="mx-auto max-w-7xl px-4 pb-24 sm:px-6">
         <div className="rounded-3xl border border-ring/60 bg-card/40 p-6 sm:p-10">
           <h2 className="text-3xl font-semibold tracking-tight text-heading-secondary">Member stories</h2>
-          <p className="mt-2 text-sm text-subtext">What people say about onboarding and day-to-day use.</p>
+          <p className="mt-2 text-sm text-subtext">What members across the U.S. say about onboarding and day-to-day use.</p>
           <div className="mt-8 relative overflow-hidden rounded-2xl border border-primary/15 bg-gradient-to-br from-muted/80 to-background-alt/90 shadow-inner">
             <div
               className="flex w-full transition-transform duration-500 ease-out"
@@ -757,8 +757,8 @@ function HomeContent() {
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr] lg:gap-12">
             <div>
               <div className="flex items-center gap-3">
-                <img src="/earn-while-sleeping-logo.png" alt="" className="h-10 w-auto object-contain" />
-                <span className="text-lg font-semibold text-foreground">Earn While Sleeping</span>
+                <img src="/finalLogo.png" alt="Dazzle Posh" className="h-10 w-auto object-contain" />
+                <span className="text-lg font-semibold text-foreground">Dazzle Posh</span>
               </div>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-subtext">
                 A binary networking experience with clear placement, wallet tools, and support for growing both legs responsibly.
@@ -819,7 +819,7 @@ function HomeContent() {
             </div>
           </div>
           <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-ring/50 pt-8 text-center text-xs text-subtext sm:flex-row sm:text-left">
-            <span>© {new Date().getFullYear()} Earn While Sleeping. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} Dazzle Posh. All rights reserved.</span>
             <span className="max-w-md sm:text-right">Participation is subject to terms, verification, and regional rules.</span>
           </div>
         </div>
@@ -846,8 +846,8 @@ function HomeContent() {
           <div className={`relative w-full ui-card rounded-3xl p-6 transition-all duration-300 ${isSignupForm ? "max-w-2xl max-h-[90vh] overflow-y-auto custom-scrollbar" : "max-w-md"}`}>
             <div className="flex justify-center">
               <img
-                src="/earn-while-sleeping-logo.png"
-                alt="Earn While Sleeping"
+                src="/finalLogo.png"
+                alt="Dazzle Posh"
                 className="h-12 w-auto max-w-[min(100%,240px)] object-contain sm:h-14"
               />
             </div>

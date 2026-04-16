@@ -25,7 +25,7 @@ export default function AboutPage() {
           <section className="ui-section rounded-3xl p-6 sm:p-8">
             <h2 className="text-2xl font-semibold text-heading-secondary mb-4">Our Mission</h2>
             <p>
-              Welcome to Earn While Sleeping, a next-generation platform designed to connect people and ideas through a transparent and robust binary network structure. Our mission is to empower individuals by providing a scalable environment where growth is limited only by your ambition.
+              Welcome to Dazzle Posh, a next-generation platform designed to connect people and ideas through a transparent and robust binary network structure. Our mission is to empower individuals by providing a scalable environment where growth is limited only by your ambition.
             </p>
           </section>
 
@@ -70,7 +70,7 @@ export default function AboutPage() {
 
       <footer className="mx-auto max-w-7xl px-6 py-12">
         <div className="ui-section flex flex-col items-center justify-between gap-4 rounded-2xl p-6 text-sm text-subtext sm:flex-row">
-          <div>© {new Date().getFullYear()} Earn While Sleeping</div>
+          <div>© {new Date().getFullYear()} Dazzle Posh</div>
           <div className="inline-flex items-center gap-2">
             <span className="h-3 w-3 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.45)]" aria-hidden />
             <span>Gold premium theme</span>

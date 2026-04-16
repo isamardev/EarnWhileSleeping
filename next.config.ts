@@ -26,7 +26,7 @@ function distDirWindowsTempDevOnly(): string | undefined {
   if (!localAppData) {
     return undefined;
   }
-  const tempAbs = path.join(localAppData, "Temp", "mlm-marketing-next");
+  const tempAbs = path.join(localAppData, "Temp", "dazzle-posh-next");
   // Must be relative to the project root. An absolute `distDir` gets joined with `cwd` inside
   // Next/webpack and becomes `repo\C:\Users\...` on Windows (ENOENT on mkdir).
   const rel = path.relative(projectRoot, tempAbs);

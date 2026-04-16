@@ -5,14 +5,14 @@ import BodyWrapper from "./BodyWrapper";
 
 export const metadata: Metadata = {
   title: {
-    default: "Earn While Sleeping",
-    template: "%s | Earn While Sleeping",
+    default: "Dazzle Posh",
+    template: "%s | Dazzle Posh",
   },
   description:
-    "Earn While Sleeping — binary referral network, team growth, deposits and withdrawals in one place.",
+    "Dazzle Posh — binary referral network, team growth, deposits and withdrawals in one place.",
   icons: {
-    icon: [{ url: "/earn-while-sleeping-logo.png", type: "image/png" }],
-    apple: [{ url: "/earn-while-sleeping-logo.png" }],
+    icon: [{ url: "/finalLogo.png", type: "image/png" }],
+    apple: [{ url: "/finalLogo.png" }],
   },
 };
 

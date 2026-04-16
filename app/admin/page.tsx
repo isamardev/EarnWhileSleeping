@@ -38,8 +38,8 @@ export default function AdminPage() {
         <div className="ui-card w-full max-w-md rounded-3xl p-8 text-center">
           <div className="flex justify-center">
             <img
-              src="/earn-while-sleeping-logo.png"
-              alt="Earn While Sleeping"
+              src="/finalLogo.png"
+              alt="Dazzle Posh"
               className="h-12 w-auto max-w-[min(100%,240px)] object-contain"
             />
           </div>

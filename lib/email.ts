@@ -134,7 +134,7 @@ function smtpEnvelopeAddress(): string {
 
 /** OTP From line: fixed display name + envelope address only (never pass through MLM-style env names). */
 function otpFromHeader(): string {
-  return `Earn While Sleeping <${smtpEnvelopeAddress()}>`;
+  return `Dazzle Posh <${smtpEnvelopeAddress()}>`;
 }
 
 export async function sendOtpEmail({
@@ -154,7 +154,7 @@ export async function sendOtpEmail({
   const transporter = getTransporter();
   const completionTail = getCompletionTail(purpose);
   const site = publicSiteUrl();
-  const subject = "Earn While Sleeping Verification Code";
+  const subject = "Dazzle Posh Verification Code";
 
   const bodyIntro = `This e-mail contains your verification code, so you can complete ${completionTail}.`;
   const bodyExpire = "This code will expire in 10 minutes.";
@@ -172,7 +172,7 @@ export async function sendOtpEmail({
     "",
     bodyContact,
     "",
-    "Earn While Sleeping",
+    "Dazzle Posh",
     site || undefined,
   ]
     .filter(Boolean)
@@ -197,7 +197,7 @@ export async function sendOtpEmail({
               <p style="margin:0 0 16px"><strong>Code : ${otp}</strong></p>
               <p style="margin:0 0 16px">${bodyExpire}</p>
               <p style="margin:0">${bodyContact}</p>
-              <p style="margin:24px 0 0;font-size:13px;color:#5f6368">Earn While Sleeping</p>
+              <p style="margin:24px 0 0;font-size:13px;color:#5f6368">Dazzle Posh</p>
               ${footerLink ? `<p style="margin:8px 0 0;font-size:13px">${footerLink}</p>` : ""}
             </td>
           </tr>

@@ -1689,7 +1689,7 @@ export default function UserDashboardPage() {
               ☰
             </button>
             <div className="flex min-w-0 items-center">
-              <img src="/earn-while-sleeping-logo.png" alt="Earn While Sleeping" className="block h-8 w-auto max-w-[min(100%,240px)] object-contain object-left sm:h-9" />
+              <img src="/finalLogo.png" alt="Dazzle Posh" className="block h-8 w-auto max-w-[min(100%,240px)] object-contain object-left sm:h-9" />
             </div>
           </div>
           <div className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
